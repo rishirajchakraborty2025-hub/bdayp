@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Rishika's World</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#d6f7ff);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* INTRO SCREEN */
+
+#intro{
+text-align:center;
+}
+
+button{
+padding:14px 28px;
+font-size:18px;
+border:none;
+background:#ff4d88;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* BOOK */
+
+.book{
+width:650px;
+height:420px;
+position:relative;
+display:none;
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100%;
+background:white;
+border-radius:12px;
+box-shadow:0 15px 35px rgba(0,0,0,0.25);
+padding:40px;
+text-align:center;
+transform-origin:left;
+transform:rotateY(90deg);
+transition:transform 1s ease;
+backface-visibility:hidden;
+}
+
+.page.active{
+transform:rotateY(0deg);
+}
+
+.page.active{
+opacity:1;
+transform:scale(1);
+}
+
+img{
+max-width:220px;
+max-height:180px;
+width:auto;
+height:auto;
+object-fit:contain;
+border-radius:15px;
+margin-top:15px;
+box-shadow:0 5px 12px rgba(0,0,0,0.25);
+}
+
+
+h2{
+color:#ff4d88;
+}
+
+.end{
+font-size:28px;
+color:#ff4d88;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO PAGE -->
+
+<div id="intro">
+
+<h1>✨ Welcome ✨</h1>
+
+<p>
+A small little world created for someone special.
+</p>
+
+<button onclick="startBook()">Press YES to enter Rishika's World</button>
+
+</div>
+
+
+<!-- BOOK -->
+
+<div class="book" id="book">
+
+<div class="page active">
+
+<h2>Happy Birthday</h2>
+<img src="WhatsApp Image 2026-03-13 at 9.04.56 PM.jpeg">
+<p>
+Rishika, today you step into your 20s.
+A new decade filled with dreams, adventures and memories waiting to happen.
+Congratulations on making it here, and may the coming years bring you happiness and everything beautiful ,ma'am.
+</p>
+
+</div>
+
+
+<div class="page">
+
+<h2>That Majestic Smile</h2>
+
+<img src="WhatsApp Image 2026-03-13 at 7.22.35 PM.jpeg">
+
+<p>
+Ahh!There is something about your smile that quietly brightens everything.My day, my heart and the world around me.My life is so incomplete without that smile of you LADY!
+Please never stop smiling with that beautiful face.
+</p>
+
+</div>
+
+
+<div class="page">
+
+<h2>A Fairy Princess</h2>
+
+<img src="WhatsApp Image 2026-03-13 at 7.11.31 PM.jpeg">
+
+<p>
+Maybe the world sees you differently.
+But to me, you have always felt nothing less than like a **fairy princess**.
+</p>
+
+</div>
+
+
+<div class="page">
+
+<h2>Our Friendship and Future</h2>
+
+<img src="WhatsApp Image 2026-03-13 at 7.11.30 PM.jpeg">
+
+<p>
+Kudos to our friendship and all the memories we share.
+A day without talking to you feels incomplete not only as friends but also as something which i can't explain.
+Well,tui na na na na na na na na na na na na na koreja and amio ha ha ha ha ha ha ha ha ha ha ha ha ha korejabo , atlast koreinebo nijer.
+Hopefully many more beautiful moments are waiting ahead in our lives both as friends and ifykyk.
+</p>
+
+</div>
+
+
+<div class="page">
+
+<h2>Birthday Wish</h2>
+
+<p>
+Once Again Happy Birthday Rishika.
+Ajker din ta enjoy korish darun bhabe and kal ektu please cave theke berosh, trust me toke kheye nebo na mere.
+Anyways,
+May this decade bring you happiness, dreams and moments worth remembering forever.
+May you have a successful career and a blissful life ahead.
+</p>
+
+<p class="end">✨ The End ✨</p>
+
+</div>
+
+</div>
+
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+let pages=document.querySelectorAll(".page");
+let index=0;
+let timer;
+
+function startBook(){
+
+document.getElementById("intro").style.display="none";
+document.getElementById("book").style.display="block";
+
+document.getElementById("music").play();
+
+timer=setInterval(nextPage,10000);
+
+}
+
+function nextPage(){
+
+pages[index].classList.remove("active");
+
+index++;
+
+if(index>=pages.length){
+clearInterval(timer);
+return;
+}
+
+pages[index].classList.add("active");
+
+}
+
+</script>
+
+</body>
+</html>
